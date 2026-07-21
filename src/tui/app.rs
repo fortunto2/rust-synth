@@ -11,7 +11,7 @@
 //! The user can disable coupling (`L`) or auto-evolve (`O`) at any time.
 
 use anyhow::Result;
-use crossterm::event::{self, DisableMouseCapture, EnableMouseCapture, Event, KeyCode, KeyEvent};
+use crossterm::event::{self, DisableMouseCapture, EnableMouseCapture, Event, KeyCode, KeyEvent, KeyEventKind};
 use crossterm::execute;
 use crossterm::terminal::{disable_raw_mode, enable_raw_mode, EnterAlternateScreen, LeaveAlternateScreen};
 use ratatui::backend::CrosstermBackend;
@@ -431,6 +431,9 @@ fn short_path(p: &std::path::Path) -> String {
 // ─── Key handling ───────────────────────────────────────────────────────
 
 fn handle_key(key: KeyEvent, engine: &EngineHandle, app: &mut AppState) {
+    if key.kind != KeyEventKind::Press {
+        return;
+    }
     // Global keys.
     match key.code {
         KeyCode::Char('q') => {
